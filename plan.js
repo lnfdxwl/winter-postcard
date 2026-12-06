@@ -4,7 +4,7 @@ const retry=document.querySelector('#retry');
 retry.onclick=()=>location.reload();
 
 async function decryptFile(name,key){
- const response=await fetch(name+'.bin',{referrerPolicy:'no-referrer'});
+ const response=await fetch(name+'.bin'+(name==='arrangement-45'?'?v=46':''),{referrerPolicy:'no-referrer'});
  if(!response.ok)throw Error('download failed');
  const bytes=new Uint8Array(await response.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12));
