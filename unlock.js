@@ -15,7 +15,7 @@ window.cardURL=name=>{
  return assets.get(name);
 };
 async function bundle(id,progress){
- const response=await fetch(id+'.bin?v='+(id==='cover'?'40':id==='opening'?'9':(id==='remaining'||id==='reel1')?'28':'13'),{referrerPolicy:'no-referrer'});
+ const response=await fetch(id+'.bin?v='+(id==='cover'?'43':id==='opening'?'9':(id==='remaining'||id==='reel1')?'43':'13'),{referrerPolicy:'no-referrer'});
  if(!response.ok)throw new Error('Download failed');
  const total=Number(response.headers.get('content-length'));
  let data;
